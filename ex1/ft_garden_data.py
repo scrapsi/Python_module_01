@@ -13,12 +13,12 @@
 class Plant:
     def __init__(self, name: str = "", height: int = 0,
                  age: int = 0) -> None:
-        self.name = name
-        self.height = height
-        self.age = age
+        self._name = name
+        self._height = height
+        self._age = age
 
     def show(self) -> None:
-        print(f"{self.name}: {self.height}cm, {self.age} days old")
+        print(f"{self._name}: {self._height}cm, {self._age} days old")
 
 
 def ft_garden_data() -> None:
