@@ -2,12 +2,24 @@ class Plant:
     def __init__(self, name: str, height: float, age: int,
                  growth: float = 0.0) -> None:
         self._name = name
-        self._height = height
-        self._age = age
-        self._growth = growth
+        self._height = 0.0
+        self._age = 0
+        self._growth = 0.0
+        if (height < 0):
+            print(f"{name}: Error, height can't be negative")
+        else:
+            self._height = height
+        if (age < 0):
+            print(f"{name}: Error, age can't be negative")
+        else:
+            self._age = age
+        if (growth < 0):
+            print(f"{name}: Error, growth can't be negative")
+        else:
+            self._growth = growth
 
     def show(self) -> None:
-        print(f"{self._name}: {self._height}cm, {self._age} days old")
+        print(f"{self._name}: {self._height:.1f}cm, {self._age} days old")
 
     def grow(self) -> None:
         self._height = round(self._height + self._growth, 1)
@@ -22,7 +34,8 @@ def ft_plant_factory() -> None:
         Plant("Oak", 200.0, 365, 0.2),
         Plant("Cactus", 5.0, 90, 0.1),
         Plant("Sunflower", 80.0, 45, 2.0),
-        Plant("Fern", 15.0, 120, 0.5)]
+        Plant("Fern", 15.0, 120, 0.5),
+    ]
     print("=== Plant Factory Output ===")
     for plant in plants:
         print("Created:", end=" ")

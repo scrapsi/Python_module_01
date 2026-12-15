@@ -16,8 +16,8 @@ class Plant:
         print(f"{self._name}: {self._height:.1f}cm, {self._age} days old")
 
     def grow(self, amount: float) -> None:
-        if (self._height + amount < 0):
-            print(f"{self._name}: Error, height can't be negative")
+        if (amount < 0):
+            print(f"{self._name}: Error, growth can't be negative")
         else:
             self._height = round(self._height + amount, 1)
 
@@ -25,20 +25,20 @@ class Plant:
         self._age += 1
 
     def set_height(self, height: float) -> None:
-        if (height >= 0):
-            self._height = height
-            print(f"Height updated: {self._height}cm")
-        else:
+        if (height < 0):
             print(f"{self._name}: Error, height can't be negative")
             print("Height update rejected")
+        else:
+            self._height = height
+            print(f"Height updated: {height}cm")
 
     def set_age(self, age: int) -> None:
-        if (age >= 0):
-            self._age = age
-            print(f"Age updated: {self._age} days")
-        else:
+        if (age < 0):
             print(f"{self._name}: Error, age can't be negative")
             print("Age update rejected")
+        else:
+            self._age = age
+            print(f"Age updated: {age} days")
 
     def get_height(self) -> float:
         return self._height
