@@ -179,9 +179,10 @@ def display_stats(plant: Plant) -> None:
 def ft_garden_analytics() -> None:
     print("=== Garden statistics ===")
     print("=== Check year-old")
-    for days in [30, 400]:
-        print(f"Is {days} days more than a year? -> "
-              f"{Plant.is_older_than_year(days)}")
+    print(f"Is {30} days more than a year? -> "
+            f"{Plant.is_older_than_year(30)}")
+    print(f"Is {400} days more than a year? -> "
+            f"{Plant.is_older_than_year(400)}")
     print()
 
     print("=== Flower")
